@@ -1,6 +1,6 @@
 # InvoiceTrack
 
-Sistema de gestión de facturas para el **Workshop Kiro IDE: Governance & Adopción**.
+Sistema de gestión de facturas.
 
 ## Stack
 
@@ -60,12 +60,3 @@ invoicetrack-workshop/
 | GET | /api/clients | Listar clientes |
 | GET | /api/clients/:id | Detalle de cliente |
 | POST | /api/clients | Crear cliente |
-
-## Notas del Workshop
-
-Esta aplicación contiene **bugs intencionales** como parte del ejercicio:
-- Se descubrirán durante el Día 1 del workshop
-- Se corregirán usando Kiro IDE
-- Se prevendrán con governance (Día 2)
-
-**NO corrijas los bugs antes del workshop.**

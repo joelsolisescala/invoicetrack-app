@@ -1,5 +1,4 @@
 -- InvoiceTrack Database Schema
--- Workshop: Kiro IDE Governance & Adoption
 
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
@@ -11,7 +10,7 @@ CREATE TABLE clients (
   phone VARCHAR(50),
   address TEXT,
   tax_id VARCHAR(50),
-  country VARCHAR(100) DEFAULT 'Costa Rica',
+  country VARCHAR(100) DEFAULT 'El Salvador',
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
@@ -45,19 +44,19 @@ CREATE TABLE invoice_items (
 
 -- Seed data: Clients
 INSERT INTO clients (name, email, phone, address, tax_id, country) VALUES
-  ('Acme Corporation', 'billing@acme.com', '+506 2222-3333', 'San José, Costa Rica', '3-101-123456', 'Costa Rica'),
-  ('TechStart Labs', 'finance@techstart.io', '+506 2444-5555', 'Heredia, Costa Rica', '3-101-789012', 'Costa Rica'),
-  ('Global Services SA', 'admin@globalservices.cr', '+506 2666-7777', 'Cartago, Costa Rica', '3-101-345678', 'Costa Rica'),
-  ('Innovate Digital', 'pagos@innovate.cr', '+506 2888-9999', 'Alajuela, Costa Rica', '3-101-901234', 'Costa Rica'),
-  ('NuevoCliente SA', 'info@nuevocliente.cr', '+506 2111-0000', 'Limón, Costa Rica', '3-101-567890', 'Costa Rica');
+  ('Acme Corporation', 'billing@acme.com', '+503 2222-3333', 'San Salvador, El Salvador', '0614-123456-101-1', 'El Salvador'),
+  ('TechStart Labs', 'finance@techstart.io', '+503 2444-5555', 'Santa Tecla, El Salvador', '0614-789012-102-2', 'El Salvador'),
+  ('Global Services SA', 'admin@globalservices.sv', '+503 2666-7777', 'San Miguel, El Salvador', '0614-345678-103-3', 'El Salvador'),
+  ('Innovate Digital', 'pagos@innovate.sv', '+503 2888-9999', 'Soyapango, El Salvador', '0614-901234-104-4', 'El Salvador'),
+  ('NuevoCliente SA', 'info@nuevocliente.sv', '+503 2111-0000', 'Antiguo Cuscatlán, El Salvador', '0614-567890-105-5', 'El Salvador');
 
 -- Seed data: Invoices
 INSERT INTO invoices (client_id, status, subtotal, tax_rate, tax_amount, total, due_date, notes) VALUES
   ((SELECT id FROM clients WHERE email = 'billing@acme.com'), 'paid', 5000.00, 13.00, 650.00, 5650.00, '2025-06-15', 'Desarrollo de módulo de reportes'),
   ((SELECT id FROM clients WHERE email = 'billing@acme.com'), 'pending', 3200.00, 13.00, 416.00, 3616.00, '2025-08-01', 'Mantenimiento mensual julio'),
   ((SELECT id FROM clients WHERE email = 'finance@techstart.io'), 'sent', 8500.00, 13.00, 1105.00, 9605.00, '2025-07-20', 'Consultoría de arquitectura cloud'),
-  ((SELECT id FROM clients WHERE email = 'admin@globalservices.cr'), 'overdue', 2100.00, 13.00, 273.00, 2373.00, '2025-06-01', 'Soporte técnico Q2'),
-  ((SELECT id FROM clients WHERE email = 'pagos@innovate.cr'), 'pending', 12000.00, 13.00, 1560.00, 13560.00, '2025-08-15', 'Desarrollo de plataforma e-commerce');
+  ((SELECT id FROM clients WHERE email = 'admin@globalservices.sv'), 'overdue', 2100.00, 13.00, 273.00, 2373.00, '2025-06-01', 'Soporte técnico Q2'),
+  ((SELECT id FROM clients WHERE email = 'pagos@innovate.sv'), 'pending', 12000.00, 13.00, 1560.00, 13560.00, '2025-08-15', 'Desarrollo de plataforma e-commerce');
 
 -- Seed data: Invoice items
 INSERT INTO invoice_items (invoice_id, description, quantity, unit_price, amount) VALUES

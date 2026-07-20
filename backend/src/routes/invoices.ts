@@ -38,12 +38,10 @@ router.get('/by-client/:clientId', async (req, res, next) => {
 
     const invoices = result.rows;
     
-    // BUG #1: Crashes when a client has no invoices
-    // Tries to access properties on the first element without checking if array is empty
     const summary = {
-      client: invoices[0].client_name,        // TypeError if no invoices!
+      client: invoices[0].client_name,
       totalAmount: invoices.reduce((sum, inv) => sum + Number(inv.total), 0),
-      lastInvoiceDate: invoices[0].created_at, // TypeError if no invoices!
+      lastInvoiceDate: invoices[0].created_at,
       count: invoices.length,
     };
 
@@ -58,7 +56,6 @@ router.get('/search', async (req, res, next) => {
   try {
     const { q } = req.query;
     
-    // BUG #2: SQL INJECTION - string interpolation in query!
     const result = await pool.query(`
       SELECT i.*, c.name as client_name 
       FROM invoices i
@@ -111,8 +108,6 @@ router.get('/:id', async (req, res, next) => {
 router.post('/', async (req, res, next) => {
   try {
     const { client_id, items, notes, due_date, tax_rate = 13 } = req.body;
-    
-    // No input validation! Another issue for steering to catch
     
     const subtotal = items.reduce((sum: number, item: any) => {
       return sum + (item.quantity * item.unit_price);

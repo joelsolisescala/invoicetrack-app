@@ -75,8 +75,8 @@ function InvoiceDetail() {
 
         <div className="invoice-section">
           <h3>Detalles</h3>
-          <p>Fecha: {new Date(invoice.created_at).toLocaleDateString('es-CR')}</p>
-          <p>Vencimiento: {invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('es-CR') : 'Sin definir'}</p>
+          <p>Fecha: {new Date(invoice.created_at).toLocaleDateString('es-SV')}</p>
+          <p>Vencimiento: {invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('es-SV') : 'Sin definir'}</p>
           {invoice.notes && <p>Notas: {invoice.notes}</p>}
         </div>
       </div>
@@ -95,8 +95,8 @@ function InvoiceDetail() {
             <tr key={item.id}>
               <td>{item.description}</td>
               <td>{item.quantity}</td>
-              <td>${Number(item.unit_price).toLocaleString('es-CR', { minimumFractionDigits: 2 })}</td>
-              <td>${Number(item.amount).toLocaleString('es-CR', { minimumFractionDigits: 2 })}</td>
+              <td>${Number(item.unit_price).toLocaleString('es-SV', { minimumFractionDigits: 2 })}</td>
+              <td>${Number(item.amount).toLocaleString('es-SV', { minimumFractionDigits: 2 })}</td>
             </tr>
           ))}
         </tbody>
@@ -105,15 +105,15 @@ function InvoiceDetail() {
       <div className="invoice-totals">
         <div className="total-row">
           <span>Subtotal:</span>
-          <span>${Number(invoice.subtotal).toLocaleString('es-CR', { minimumFractionDigits: 2 })}</span>
+          <span>${Number(invoice.subtotal).toLocaleString('es-SV', { minimumFractionDigits: 2 })}</span>
         </div>
         <div className="total-row">
           <span>IVA ({invoice.tax_rate}%):</span>
-          <span>${Number(invoice.tax_amount).toLocaleString('es-CR', { minimumFractionDigits: 2 })}</span>
+          <span>${Number(invoice.tax_amount).toLocaleString('es-SV', { minimumFractionDigits: 2 })}</span>
         </div>
         <div className="total-row total-final">
           <span>Total:</span>
-          <span>${Number(invoice.total).toLocaleString('es-CR', { minimumFractionDigits: 2 })}</span>
+          <span>${Number(invoice.total).toLocaleString('es-SV', { minimumFractionDigits: 2 })}</span>
         </div>
       </div>
     </div>

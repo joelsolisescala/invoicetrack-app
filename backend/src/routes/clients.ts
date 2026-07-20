@@ -38,7 +38,7 @@ router.post('/', async (req, res, next) => {
       `INSERT INTO clients (name, email, phone, address, tax_id, country)
        VALUES ($1, $2, $3, $4, $5, $6)
        RETURNING *`,
-      [name, email, phone, address, tax_id, country || 'Costa Rica']
+      [name, email, phone, address, tax_id, country || 'El Salvador']
     );
 
     res.status(201).json(result.rows[0]);

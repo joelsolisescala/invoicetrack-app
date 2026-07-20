@@ -20,8 +20,8 @@ app.use((err: Error, req: express.Request, res: express.Response, next: express.
   console.error('Unhandled error:', err);
   res.status(500).json({
     error: 'Internal server error',
-    message: err.message, // BUG: Exposes internal error details to client
-    stack: err.stack,     // BUG: Exposes stack trace to client
+    message: err.message,
+    stack: err.stack,
   });
 });
 

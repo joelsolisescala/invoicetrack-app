@@ -57,13 +57,13 @@ function Dashboard() {
         </div>
         <div className="stat-card stat-success">
           <div className="stat-value">
-            ${stats.total_revenue.toLocaleString('es-CR', { minimumFractionDigits: 2 })}
+            ${stats.total_revenue.toLocaleString('es-SV', { minimumFractionDigits: 2 })}
           </div>
           <div className="stat-label">Ingresos (pagadas)</div>
         </div>
         <div className="stat-card stat-warning">
           <div className="stat-value">
-            ${stats.pending_amount.toLocaleString('es-CR', { minimumFractionDigits: 2 })}
+            ${stats.pending_amount.toLocaleString('es-SV', { minimumFractionDigits: 2 })}
           </div>
           <div className="stat-label">Pendiente de cobro</div>
         </div>

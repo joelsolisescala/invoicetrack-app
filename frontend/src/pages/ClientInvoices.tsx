@@ -73,7 +73,7 @@ function ClientInvoices() {
             <div className="stat-label">Cliente</div>
           </div>
           <div className="stat-card stat-success">
-            <div className="stat-value">${summary.totalAmount.toLocaleString('es-CR', { minimumFractionDigits: 2 })}</div>
+            <div className="stat-value">${summary.totalAmount.toLocaleString('es-SV', { minimumFractionDigits: 2 })}</div>
             <div className="stat-label">Total facturado</div>
           </div>
           <div className="stat-card">
@@ -98,8 +98,8 @@ function ClientInvoices() {
             <tr key={invoice.id}>
               <td>{invoice.invoice_number}</td>
               <td><span className="status-badge">{invoice.status}</span></td>
-              <td>${Number(invoice.total).toLocaleString('es-CR', { minimumFractionDigits: 2 })}</td>
-              <td>{invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('es-CR') : '-'}</td>
+              <td>${Number(invoice.total).toLocaleString('es-SV', { minimumFractionDigits: 2 })}</td>
+              <td>{invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('es-SV') : '-'}</td>
               <td><Link to={`/invoices/${invoice.id}`} className="btn btn-small">Ver</Link></td>
             </tr>
           ))}

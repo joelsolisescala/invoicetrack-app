@@ -22,18 +22,13 @@ function InvoiceList() {
     fetchInvoices();
   }, []);
 
-  // BUG #3: Memory leak - event listener without cleanup
   useEffect(() => {
     const handleResize = () => {
       console.log('Window resized:', window.innerWidth);
     };
     
     window.addEventListener('resize', handleResize);
-    
-    // BUG: Missing cleanup! This listener accumulates every time
-    // the component re-renders or the user navigates back
-    // Fix would be: return () => window.removeEventListener('resize', handleResize);
-  });  // Also missing dependency array - runs on EVERY render
+  });
 
   const fetchInvoices = async () => {
     try {
@@ -107,8 +102,8 @@ function InvoiceList() {
                   {invoice.status}
                 </span>
               </td>
-              <td>${Number(invoice.total).toLocaleString('es-CR', { minimumFractionDigits: 2 })}</td>
-              <td>{invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('es-CR') : '-'}</td>
+              <td>${Number(invoice.total).toLocaleString('es-SV', { minimumFractionDigits: 2 })}</td>
+              <td>{invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('es-SV') : '-'}</td>
               <td>
                 <Link to={`/invoices/${invoice.id}`} className="btn btn-small">Ver</Link>
               </td>
