@@ -48,7 +48,8 @@ INSERT INTO clients (name, email, phone, address, tax_id, country) VALUES
   ('Acme Corporation', 'billing@acme.com', '+506 2222-3333', 'San José, Costa Rica', '3-101-123456', 'Costa Rica'),
   ('TechStart Labs', 'finance@techstart.io', '+506 2444-5555', 'Heredia, Costa Rica', '3-101-789012', 'Costa Rica'),
   ('Global Services SA', 'admin@globalservices.cr', '+506 2666-7777', 'Cartago, Costa Rica', '3-101-345678', 'Costa Rica'),
-  ('Innovate Digital', 'pagos@innovate.cr', '+506 2888-9999', 'Alajuela, Costa Rica', '3-101-901234', 'Costa Rica');
+  ('Innovate Digital', 'pagos@innovate.cr', '+506 2888-9999', 'Alajuela, Costa Rica', '3-101-901234', 'Costa Rica'),
+  ('NuevoCliente SA', 'info@nuevocliente.cr', '+506 2111-0000', 'Limón, Costa Rica', '3-101-567890', 'Costa Rica');
 
 -- Seed data: Invoices
 INSERT INTO invoices (client_id, status, subtotal, tax_rate, tax_amount, total, due_date, notes) VALUES

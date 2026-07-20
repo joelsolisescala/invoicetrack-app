@@ -70,7 +70,6 @@ function InvoiceList() {
     <div className="invoice-list">
       <div className="page-header">
         <h1>Facturas</h1>
-        <Link to="/invoices/new" className="btn btn-primary">+ Nueva Factura</Link>
       </div>
 
       <form className="search-form" onSubmit={handleSearch}>

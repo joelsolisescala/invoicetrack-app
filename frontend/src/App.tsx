@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import InvoiceList from './pages/InvoiceList';
 import InvoiceDetail from './pages/InvoiceDetail';
 import Dashboard from './pages/Dashboard';
+import ClientList from './pages/ClientList';
+import ClientInvoices from './pages/ClientInvoices';
 
 function App() {
   return (
@@ -14,6 +16,7 @@ function App() {
           <ul className="navbar-links">
             <li><Link to="/">Dashboard</Link></li>
             <li><Link to="/invoices">Facturas</Link></li>
+            <li><Link to="/clients">Clientes</Link></li>
           </ul>
         </nav>
         <main className="container">
@@ -21,6 +24,8 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/invoices" element={<InvoiceList />} />
             <Route path="/invoices/:id" element={<InvoiceDetail />} />
+            <Route path="/clients" element={<ClientList />} />
+            <Route path="/clients/:clientId/invoices" element={<ClientInvoices />} />
           </Routes>
         </main>
       </div>

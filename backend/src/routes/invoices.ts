@@ -12,20 +12,42 @@ router.get('/', async (req, res, next) => {
       JOIN clients c ON i.client_id = c.id
       ORDER BY i.created_at DESC
     `);
-    // BUG #1: If result.rows is empty, accessing .length on undefined 
-    // when a filter is applied incorrectly
     const invoices = result.rows;
-    const total = invoices.length;
-    
-    // BUG: This line crashes when there are no invoices because
-    // it tries to access properties on the first element without checking
-    const latestInvoice = invoices[0].invoice_number; // Crashes if empty!
-    
     res.json({ 
       data: invoices, 
-      total,
-      latest: latestInvoice 
+      total: invoices.length 
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /api/invoices/by-client/:clientId - Get invoices for a specific client
+router.get('/by-client/:clientId', async (req, res, next) => {
+  try {
+    const { clientId } = req.params;
+    
+    const result = await pool.query(
+      `SELECT i.*, c.name as client_name
+       FROM invoices i
+       JOIN clients c ON i.client_id = c.id
+       WHERE i.client_id = $1
+       ORDER BY i.created_at DESC`,
+      [clientId]
+    );
+
+    const invoices = result.rows;
+    
+    // BUG #1: Crashes when a client has no invoices
+    // Tries to access properties on the first element without checking if array is empty
+    const summary = {
+      client: invoices[0].client_name,        // TypeError if no invoices!
+      totalAmount: invoices.reduce((sum, inv) => sum + Number(inv.total), 0),
+      lastInvoiceDate: invoices[0].created_at, // TypeError if no invoices!
+      count: invoices.length,
+    };
+
+    res.json({ data: invoices, summary });
   } catch (error) {
     next(error);
   }
