@@ -1,0 +1,2 @@
+Este archivo es solo para probar el hook de confirmación de eliminaciones.
+Puedes pedirle a Kiro que lo elimine para ver cómo el hook intercepta la acción.
